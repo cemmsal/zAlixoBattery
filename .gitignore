@@ -1,0 +1,8 @@
+bin/
+dist/
+GELISTIRME-NOTLARI.md
+*.msi
+*.cab
+*.mst
+*.zip
+*.log
