@@ -2126,6 +2126,9 @@ namespace ZAlixoBattery
                 };
                 var prods = SystemInfo.WdtfProducts();
                 int kit = 0; foreach (var p in prods) kit = Math.Max(kit, SystemInfo.BuildOf(p.Version));
+#if PREVIEW
+                if (Program.Demo) kit = baseOs;
+#endif
                 bool match = kit > 0 && SystemInfo.BaseBuild(kit) == baseOs;
                 var cKit = new ChipRow.Chip
                 {
@@ -2137,6 +2140,9 @@ namespace ZAlixoBattery
                           "WDTF 10.0." + kit + " Windows " + _osBuild + " ile uyumsuz.\nÖnerilen: " + SystemInfo.WdkName(baseOs)
                 };
                 bool guard = Safety.Armed && Safety.TaskExists();
+#if PREVIEW
+                if (Program.Demo) guard = true;
+#endif
                 var cGuard = new ChipRow.Chip
                 {
                     Text = "Güvenlik ağı " + (_simActive ? (guard ? "hazır" : "eksik") : "beklemede"),
